@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ordbog — Tegneserie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:      #F5F0E8;
+      --sand:       #E8DFD0;
+      --clay:       #C8B89A;
+      --terracotta: #B5714A;
+      --rust:       #8B4A2F;
+      --forest:     #2C3E2D;
+      --ink:        #1A1A18;
+      --mist:       #6B7B6C;
+      --warm-white: #FAF7F2;
+    }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'Raleway', sans-serif;
+      font-weight: 400;
+      line-height: 1.7;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.4rem 4rem;
+      background: rgba(245, 240, 232, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(200, 184, 154, 0.3);
+    }
+    .nav-logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.5rem;
+      color: var(--forest);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--terracotta); }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-weight: 500;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+      opacity: 0.7;
+      transition: opacity 0.2s, color 0.2s;
+    }
+    .nav-links a:hover,
+    .nav-links a.active { opacity: 1; color: var(--terracotta); }
+
+    /* PAGE HEADER */
+    .page-header {
+      padding: 9rem 5rem 3rem;
+      border-bottom: 1px solid var(--clay);
+    }
+    .page-header p {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+    }
+    .page-header h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.4rem, 4vw, 3.6rem);
+      color: var(--forest);
+      line-height: 1.1;
+    }
+
+    /* LAYOUT */
+    .layout {
+      max-width: 1040px;
+      margin: 3.5rem auto 8rem;
+      padding: 0 2rem;
+      display: flex;
+      gap: 2.5rem;
+      align-items: flex-start;
+    }
+    .main-col { flex: 3; min-width: 0; }
+    .sidebar-col { flex: 1; min-width: 180px; position: sticky; top: 6rem; }
+
+    /* SIDEBAR */
+    .sidebar-block {
+      background: var(--warm-white);
+      border-left: 3px solid var(--forest);
+      padding: 1.4rem 1.5rem;
+    }
+    .sidebar-block h3 {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 1rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--sand);
+    }
+    .sidebar-link {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 0.55rem 0;
+      border-bottom: 1px solid var(--sand);
+      transition: color 0.2s, padding-left 0.2s;
+    }
+    .sidebar-link:last-child { border-bottom: none; }
+    .sidebar-link::before {
+      content: '›';
+      color: var(--terracotta);
+      font-size: 1rem;
+      line-height: 1;
+    }
+    .sidebar-link:hover { color: var(--terracotta); padding-left: 0.4rem; }
+
+    /* BACK LINK */
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--mist);
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 1.8rem;
+      border-bottom: 1px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .back-link:hover { color: var(--terracotta); border-color: var(--terracotta); }
+
+    /* SEARCH */
+    .search-wrap { position: relative; margin-bottom: 0.9rem; }
+    .search-input {
+      width: 100%;
+      background: var(--warm-white);
+      border: 1px solid var(--clay);
+      color: var(--ink);
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 500;
+      padding: 0.85rem 2.8rem 0.85rem 1.1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .search-input::placeholder { color: var(--clay); font-weight: 400; }
+    .search-input:focus { border-color: var(--forest); }
+    .search-icon {
+      position: absolute;
+      right: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1rem;
+      pointer-events: none;
+      opacity: 0.6;
+    }
+    .result-count {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 1.2rem;
+      min-height: 1.2rem;
+    }
+
+    /* WORD LIST */
+    .word-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5px;
+      background: var(--clay);
+      border: 1px solid var(--clay);
+    }
+    .word-card {
+      background: var(--warm-white);
+      cursor: pointer;
+      position: relative;
+      transition: background 0.2s;
+    }
+    .word-card::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: var(--forest);
+      transition: background 0.2s;
+    }
+    .word-card:hover { background: var(--sand); }
+    .word-card:hover::before,
+    .word-card.open::before { background: var(--terracotta); }
+
+    .word-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.95rem 1.2rem 0.95rem 1.5rem;
+      flex-wrap: wrap;
+    }
+    .word-it-label {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.15rem;
+      font-style: italic;
+      color: var(--forest);
+      flex: 1;
+    }
+    .word-ja-label {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--terracotta);
+    }
+    .word-pos {
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--rust);
+      border: 1px solid var(--clay);
+      padding: 0.15rem 0.6rem;
+    }
+    .word-arrow {
+      font-size: 1.1rem;
+      color: var(--terracotta);
+      flex-shrink: 0;
+      transition: transform 0.2s;
+    }
+    .word-card.open .word-arrow { transform: rotate(90deg); }
+
+    .word-detail {
+      display: none;
+      border-top: 1px dashed var(--clay);
+      margin: 0 1.2rem 0 1.5rem;
+    }
+    .word-card.open .word-detail { display: block; }
+
+    .word-meaning {
+      padding: 0.9rem 0;
+      font-size: 0.88rem;
+      line-height: 1.85;
+      color: var(--ink);
+      font-weight: 300;
+      border-bottom: 1px dashed var(--clay);
+    }
+    .word-example { padding: 0.9rem 0 1.1rem; font-size: 0.86rem; }
+    .word-example .ex-it {
+      font-family: 'DM Serif Display', serif;
+      font-style: italic;
+      font-size: 0.98rem;
+      color: var(--forest);
+      margin-bottom: 0.2rem;
+    }
+    .word-example .ex-jp {
+      color: var(--mist);
+      font-size: 0.82rem;
+      font-weight: 300;
+    }
+
+    .no-result {
+      display: none;
+      text-align: center;
+      padding: 2.5rem 0;
+      font-size: 0.85rem;
+      color: var(--mist);
+      letter-spacing: 0.08em;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--ink);
+      color: rgba(250, 247, 242, 0.5);
+      padding: 3rem 5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+    }
+    .footer-logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.3rem;
+      color: var(--warm-white);
+      text-decoration: none;
+    }
+    .footer-logo span { color: var(--terracotta); }
+    .footer-links { display: flex; gap: 2rem; list-style: none; }
+    .footer-links a {
+      color: rgba(250, 247, 242, 0.45);
+      text-decoration: none;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--warm-white); }
+
+    @media (max-width: 760px) {
+      .layout { flex-direction: column; }
+      .sidebar-col { position: static; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo">Tegne<span>serie</span></a>
+    <ul class="nav-links">
+      <li><a href="gallery.html">Galleri</a></li>
+      <li><a href="translation.html" class="active">Oversættelse</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="contact.html">Kontakt</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-header">
+    <p>クリックで解説・例文を表示</p>
+    <h1>📖 Ordbog</h1>
+  </div>
+
+  <div class="layout">
+
+    <div class="main-col">
+      <a class="back-link" href="translation.html">← Oversættelse に戻る</a>
+      <div class="search-wrap">
+        <input class="search-input" type="text" id="searchInput"
+          placeholder="単語を検索…" oninput="filterWords()" autocomplete="off" />
+        <span class="search-icon">🔍</span>
+      </div>
+      <p class="result-count" id="resultCount"></p>
+      <div class="word-list" id="wordList"></div>
+      <p class="no-result" id="noResult">見つかりませんでした。</p>
+    </div>
+
+    <aside class="sidebar-col">
+      <div class="sidebar-block">
+        <h3>📂 メニュー</h3>
+        <a class="sidebar-link" href="grammar.html">文法ノート</a>
+        <a class="sidebar-link" href="novel.html">小説翻訳</a>
+        <a class="sidebar-link" href="studyblog.html">勉強のひとことブログ</a>
+        <a class="sidebar-link" href="dictionary.html">辞書</a>
+      </div>
+    </aside>
+
+  </div>
+
+  <footer>
+    <a href="index.html" class="footer-logo">Tegne<span>serie</span></a>
+    <ul class="footer-links">
+      <li><a href="gallery.html">Galleri</a></li>
+      <li><a href="translation.html">Oversættelseslog</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="contact.html">Kontakt</a></li>
+    </ul>
+    <p>© 2024 Tegneserie</p>
+  </footer>
+
+  <script>
+    const words = [
+      { it: "esistenza", pos: "名詞",
+        ja: "存在・生涯・人生",
+        meaning: '英語の "existence" に相当。哲学的な「存在」から日常的な「人生・暮らし」まで幅広く使う。小説では vita（生命）より格調高い表現として使われることが多い。',
+        exIt: "La mia esistenza è cambiata da quel giorno.",
+        exJa: "あの日から私の人生は変わった。" },
+
+      { it: "parere", pos: "動詞",
+        ja: "〜のように思われる・〜に見える",
+        meaning: '英語の "seem / appear" に近い。Mi pare che ... で「私には〜と思える」。pare che の後ろは接続法（congiuntivo）になる。',
+        exIt: "Mi pare che sia tardi.",
+        exJa: "もう遅いような気がする。" },
+
+      { it: "ricco", pos: "形容詞",
+        ja: "豊かな・裕福な・金持ちの",
+        meaning: "物質的な「金持ち」だけでなく、「豊かな味わい」「色彩豊か」など幅広く使える形容詞。diventare ricco で「金持ちになる」。",
+        exIt: "Diventerò ricco tutto d'un colpo!",
+        exJa: "一気に金持ちになるぞ！" },
+
+      { it: "debito", pos: "名詞",
+        ja: "借金・負債",
+        meaning: "複数形は debiti。fare debiti で「借金を作る」。dei debiti のように不定冠詞の複数形（dei）と使うことが多い。",
+        exIt: "Hai fatto dei debiti, che stai facendo?",
+        exJa: "借金作って何してるの？" },
+
+      { it: "catturare", pos: "動詞",
+        ja: "捕まえる・捕獲する",
+        meaning: '未来形は catturerò（私は捕まえるだろう）。英語の "capture" に相当。',
+        exIt: "Catturerò un kappa e diventerò ricco!",
+        exJa: "河童を捕まえて金持ちになるぞ！" },
+
+      { it: "umano", pos: "形容詞・名詞",
+        ja: "人間の・人間らしい・人間",
+        meaning: "形容詞として「人間的な」、名詞として「人間」を意味する。non sei nemmeno umano で「あなたは人間ですらない」。",
+        exIt: "Non sei nemmeno umano.",
+        exJa: "あんたなんか人間じゃない。" },
+
+      { it: "nemmeno", pos: "副詞",
+        ja: "〜ですらない・〜さえもない",
+        meaning: "強調の否定を表す副詞。neanche とほぼ同じ意味。「〜さえも…ない」というニュアンスを加える。",
+        exIt: "Non ha nemmeno risposto.",
+        exJa: "彼は返事すらしなかった。" },
+
+      { it: "gerundio", pos: "名詞",
+        ja: "ジェルンディオ（動名詞）",
+        meaning: '英語の "while + -ing" に相当。stare + gerundio で「〜しているところ」を表す。-are → -ando / -ere・-ire → -endo。',
+        exIt: "Che stai facendo?",
+        exJa: "何をしているの？" },
+
+      { it: "macchina", pos: "女性名詞",
+        ja: "車",
+        meaning: "工業機械や様々な機械装置も含まれる。",
+        exIt: "Ho comprato una nuova macchina la settimana scorsa.",
+        exJa: "先週、新しい車を買った。" },
+
+      { it: "andare", pos: "動詞",
+        ja: "行く",
+        meaning: "動詞 andare（行く）は一人称複数・現在形。",
+        exIt: "Andiamo al lavoro insieme.",
+        exJa: "私たちは一緒に仕事に行く。" },
+
+      { it: "Parigi", pos: "固有名詞",
+        ja: "パリ",
+        meaning: "フランスの首都パリのイタリア語名。",
+        exIt: "Voglio visitare Parigi un giorno.",
+        exJa: "いつかパリを訪れたい。" },
+
+      { it: "sveglia", pos: "女性名詞",
+        ja: "目覚まし時計・「起きて！」",
+        meaning: "名詞として「目覚まし時計」、動詞 svegliare の命令形として「起きて！」の意味にもなる。",
+        exIt: "Ho comprato una nuova sveglia.",
+        exJa: "新しい目覚まし時計を買った。" },
+
+      { it: "sentire", pos: "動詞",
+        ja: "感じる・聞こえる・匂いを感じる",
+        meaning: "意味が幅広く、感覚全般に使える動詞。聞く・感じる・匂う・触れる など文脈によって訳が変わる。",
+        exIt: "Sentono la musica da lontano.",
+        exJa: "彼らは遠くから音楽が聞こえる。" },
+
+      /* 追加するときはここにコピペ
+      { it: "単語", pos: "品詞",
+        ja: "日本語訳",
+        meaning: "解説文（ダブルクォートを使いたいときはシングルクォートで囲む）",
+        exIt: "例文",
+        exJa: "例文（日本語）" },
+      */
+    ];
+
+    let currentQuery = '';
+
+    function filterWords() {
+      currentQuery = document.getElementById('searchInput').value.trim().toLowerCase();
+      const filtered = words.filter(w =>
+        !currentQuery ||
+        w.it.toLowerCase().includes(currentQuery) ||
+        w.ja.includes(currentQuery) ||
+        w.meaning.includes(currentQuery)
+      );
+      renderWords(filtered);
+    }
+
+    function renderWords(list) {
+      const container = document.getElementById('wordList');
+      const noResult  = document.getElementById('noResult');
+      const countEl   = document.getElementById('resultCount');
+      if (list.length === 0) {
+        container.innerHTML = '';
+        noResult.style.display = 'block';
+        noResult.textContent = '「' + currentQuery + '」は見つかりませんでした。';
+        countEl.textContent = '';
+        return;
+      }
+      noResult.style.display = 'none';
+      countEl.textContent = list.length + ' 件';
+      container.innerHTML = list.map(w => `
+        <div class="word-card" onclick="this.classList.toggle('open')">
+          <div class="word-header">
+            <span class="word-it-label">${w.it}</span>
+            <span class="word-pos">${w.pos}</span>
+            <span class="word-ja-label">${w.ja}</span>
+            <span class="word-arrow">›</span>
+          </div>
+          <div class="word-detail">
+            <div class="word-meaning">${w.meaning}</div>
+            ${w.exIt ? `
+            <div class="word-example">
+              <div class="ex-it">${w.exIt}</div>
+              <div class="ex-jp">${w.exJa || ''}</div>
+            </div>` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    filterWords();
+  </script>
+
+</body>
+</html>
